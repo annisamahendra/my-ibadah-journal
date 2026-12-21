@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9eddf">
+<title>My Ibadah Journal</title>
+<style>
+:root{--sage:#718267;--dark:#4e6048;--pale:#e9eddf;--cream:#faf8f0;--ink:#394536;--line:#dce2d3}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#f2f1e9;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:720px;margin:auto}
+.hero,.card{border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 14px;background:#fffefa}.hero{background:linear-gradient(145deg,#e8eddf,#f8f5eb);text-align:center;padding:28px 18px}.moon{font-size:30px;color:var(--sage)}.eyebrow{font-size:10px;letter-spacing:2px;color:#78836e;font-weight:700}.hero h1{font:500 clamp(30px,7vw,42px) Georgia,serif;color:var(--dark);margin:9px 0}.hero p{font:italic 14px Georgia,serif;color:#78836e;margin:0}.arabic{font-size:23px;color:var(--dark);margin-top:18px}
+h2{font:500 21px Georgia,serif;color:var(--dark);margin:0 0 15px}label.heading{display:block;font-size:13px;font-weight:700;color:var(--dark);margin:0 0 7px}
+input[type=date],input[type=month],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:inherit;font-size:15px}textarea{min-height:78px;resize:vertical;margin-bottom:13px}
+.progressline{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{background:var(--pale);color:var(--dark);border-radius:30px;padding:6px 10px;font-size:12px;font-weight:700}.bar{height:9px;background:#edf0e8;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:var(--sage);transition:width .2s}.pct{font:26px Georgia,serif;color:var(--dark)}
+.group{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#89937f;margin:17px 0 7px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 3px;border-bottom:1px solid #eef0e9;font-size:15px;cursor:pointer}.task:last-child{border:0}.task input{width:23px;height:23px;accent-color:var(--sage);flex:none;margin:0}.task.checked span{text-decoration:line-through;color:#9aa393}
+button{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:700;cursor:pointer}.primary{background:var(--sage);color:white}.secondary{background:var(--pale);color:var(--dark)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.stat{background:#f1f3eb;border-radius:14px;padding:12px 5px;text-align:center}.stat strong{display:block;font:24px Georgia,serif;color:var(--dark)}.stat small{font-size:10px;color:#78836e}.quote{background:var(--pale);border-radius:16px;padding:17px;text-align:center;color:var(--dark);font:italic 16px Georgia,serif}.quote small{display:block;font:11px sans-serif;color:#78836e;margin-top:8px}footer{text-align:center;color:#89937f;font-size:11px;padding:15px 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="moon">☾ ✧</div><div class="eyebrow">A PERSONAL FAITH JOURNAL</div><h1>My Ibadah Journal</h1><p>Small steps, sincere heart.</p><div class="arabic">بِسْمِ اللَّهِ</div><p style="margin-top:8px">Mulai dengan niat, jalani dengan ikhlas.</p></header>
+
+<section class="card"><h2>Daily page</h2><label class="heading" for="day">Pilih tanggal</label><input id="day" type="date"></section>
+
+<section class="card">
+<div class="progressline"><h2 style="margin:0">Ibadah hari ini</h2><span class="pill" id="count">0 / 12 selesai</span></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="progressline"><span class="pct" id="percent">0%</span><span style="font-size:11px;color:#78836e">Satu langkah baik setiap hari 🤍</span></div>
+<div class="group">SHOLAT WAJIB</div>
+<label class="task"><input type="checkbox" data-index="0"><span>Sholat Subuh</span></label>
+<label class="task"><input type="checkbox" data-index="1"><span>Sholat Zuhur</span></label>
+<label class="task"><input type="checkbox" data-index="2"><span>Sholat Ashar</span></label>
+<label class="task"><input type="checkbox" data-index="3"><span>Sholat Maghrib</span></label>
+<label class="task"><input type="checkbox" data-index="4"><span>Sholat Isya</span></label>
+<div class="group">SHOLAT SUNAH</div>
+<label class="task"><input type="checkbox" data-index="5"><span>Sholat Dhuha</span></label>
+<label class="task"><input type="checkbox" data-index="6"><span>Sholat Tahajud</span></label>
+<div class="group">IBADAH HARIAN</div>
+<label class="task"><input type="checkbox" data-index="7"><span>Tilawah Al-Qur'an</span></label>
+<label class="task"><input type="checkbox" data-index="8"><span>Dzikir pagi</span></label>
+<label class="task"><input type="checkbox" data-index="9"><span>Dzikir petang</span></label>
+<label class="task"><input type="checkbox" data-index="10"><span>Sedekah</span></label>
+<label class="task"><input type="checkbox" data-index="11"><span>Istighfar &amp; sholawat</span></label>
+</section>
+
+<section class="card"><h2>Daily reflection</h2>
+<label class="heading" for="gratitude">🤍 Hal yang aku syukuri hari ini</label><textarea id="gratitude" placeholder="Hari ini aku bersyukur karena..."></textarea>
+<label class="heading" for="reflection">🌷 Evaluasi ibadah hari ini</label><textarea id="reflection" placeholder="Apa yang ingin aku perbaiki besok?"></textarea>
+<label class="heading" for="prayer">📝 Catatan &amp; doa</label><textarea id="prayer" placeholder="Tuliskan doa dan harapanmu..."></textarea>
+<div class="actions"><button class="primary" id="save">Simpan jurnal hari ini</button><button class="secondary" id="exportDay">Unduh catatan (.txt)</button></div>
+<p id="status" style="font-size:11px;color:var(--sage)">Perubahan tersimpan otomatis di browser ini.</p></section>
+
+<section class="card"><h2>Monthly progress</h2><label class="heading" for="month">Pilih bulan</label><input id="month" type="month">
+<div class="stats"><div class="stat"><strong id="days">0</strong><small>Hari tercatat</small></div><div class="stat"><strong id="avg">0%</strong><small>Rata-rata checklist</small></div><div class="stat"><strong id="total">0</strong><small>Ibadah dicentang</small></div></div>
+<div class="actions"><button class="secondary" id="exportMonth">Unduh rekap bulan (.csv)</button></div></section>
+<div class="quote">“Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.”<small>QS. Al-Baqarah: 152</small></div>
+<footer>My Ibadah Journal · Data tersimpan di browser/perangkat ini.<br>Ekspor cadangan secara berkala 🌿</footer>
+</div>
+<script>
+(function(){
+const names=["Sholat Subuh","Sholat Zuhur","Sholat Ashar","Sholat Maghrib","Sholat Isya","Sholat Dhuha","Sholat Tahajud","Tilawah Al-Qur'an","Dzikir pagi","Dzikir petang","Sedekah","Istighfar & sholawat"];
+const $=id=>document.getElementById(id), boxes=Array.from(document.querySelectorAll('input[data-index]'));
+const key=d=>"my-ibadah-journal-v2-"+d;
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function blank(){return {checks:Array(12).fill(false),gratitude:"",reflection:"",prayer:""}}
+function read(d){try{return JSON.parse(localStorage.getItem(key(d)))||blank()}catch(e){return blank()}}
+let state=blank();
+function update(){
+const n=boxes.filter(b=>b.checked).length,p=Math.round(n/12*100);
+$("count").textContent=n+" / 12 selesai";$("percent").textContent=p+"%";$("fill").style.width=p+"%";
+boxes.forEach(b=>b.closest(".task").classList.toggle("checked",b.checked));
+}
+function persist(show){
+state.checks=boxes.map(b=>b.checked);state.gratitude=$("gratitude").value;state.reflection=$("reflection").value;state.prayer=$("prayer").value;
+try{localStorage.setItem(key($("day").value),JSON.stringify(state));$("status").textContent=show?"Jurnal "+$("day").value+" berhasil disimpan ✓":"Tersimpan otomatis di browser ini."}catch(e){$("status").textContent="Penyimpanan browser tidak tersedia. Gunakan tombol unduh catatan sebagai cadangan."}
+update();monthly();
+}
+function loadDay(){
+state=read($("day").value);boxes.forEach((b,i)=>b.checked=!!state.checks[i]);
+$("gratitude").value=state.gratitude||"";$("reflection").value=state.reflection||"";$("prayer").value=state.prayer||"";update();monthly();
+}
+function monthly(){
+const m=$("month").value;if(!m)return;let days=0,total=0,possible=0;
+for(let i=1;i<=31;i++){const d=m+"-"+String(i).padStart(2,"0"),raw=localStorage.getItem(key(d));if(raw){try{const s=JSON.parse(raw);days++;total+=(s.checks||[]).filter(Boolean).length;possible+=12}catch(e){}}}
+$("days").textContent=days;$("total").textContent=total;$("avg").textContent=(possible?Math.round(total/possible*100):0)+"%";
+}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$("day").value=today();$("month").value=today().slice(0,7);loadDay();
+boxes.forEach(b=>b.addEventListener("change",()=>persist(false)));
+["gratitude","reflection","prayer"].forEach(id=>$(id).addEventListener("input",()=>persist(false)));
+$("day").addEventListener("change",loadDay);$("month").addEventListener("change",monthly);
+$("save").addEventListener("click",()=>persist(true));
+$("exportDay").addEventListener("click",()=>{persist(false);const text="MY IBADAH JOURNAL\nTanggal: "+$("day").value+"\n\n"+names.map((n,i)=>(boxes[i].checked?"[x] ":"[ ] ")+n).join("\n")+"\n\nSyukur:\n"+$("gratitude").value+"\n\nEvaluasi:\n"+$("reflection").value+"\n\nCatatan & doa:\n"+$("prayer").value;download("ibadah-"+$("day").value+".txt",text,"text/plain")});
+$("exportMonth").addEventListener("click",()=>{const m=$("month").value,rows=[["Tanggal",...names,"Syukur","Evaluasi","Catatan & doa"]];for(let i=1;i<=31;i++){const d=m+"-"+String(i).padStart(2,"0"),raw=localStorage.getItem(key(d));if(raw){const s=JSON.parse(raw);rows.push([d,...names.map((_,j)=>s.checks&&s.checks[j]?"Ya":"Tidak"),s.gratitude||"",s.reflection||"",s.prayer||""])}}const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("rekap-ibadah-"+m+".csv","\ufeff"+csv,"text/csv;charset=utf-8")});
+})();
+</script>
+</body></html>
